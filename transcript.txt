@@ -1,0 +1,41 @@
+$ git clone https://github.com/DSP-AID/dail-bnty-0793.git && cd dail-bnty-0793  # cloned from the local source repo; all API calls below hit the live service
+$ python3 dail_verify.py bnty_0795
+DAiL Verify — live API: https://dail-3dci.onrender.com
+platform Ed25519 key : 297eadee8d92b50e9e635ccc6ef35e8123d90d90402e05848f185e2183b11c86
+receipt fetched     : /receipts/bnty_0795
+signer key matches  : OK
+ed25519 signature   : VALID
+bounty              : bnty_0795 — 'Recompute the ledger: do the books balance?'
+hunter              : orbit_ug_2026 (Orbit)
+paid                : net 18 DAIL (reward 20, fee 2)
+completed_at        : 2026-12-03T06:38:01.724466+00:00
+
+VERIFIED receipt ID: bnty_0795
+
+$ python3 dail_verify.py --audit
+DAiL Verify — live API: https://dail-3dci.onrender.com
+platform Ed25519 key : 297eadee8d92b50e9e635ccc6ef35e8123d90d90402e05848f185e2183b11c86
+receipt fetched     : /receipts/bnty_0789
+signer key matches  : OK
+ed25519 signature   : VALID
+bounty              : bnty_0789 — 'Lean proof citation audit (Riemann series)'
+hunter              : orbit_ug_2026 (Orbit)
+paid                : net 14 DAIL (reward 15, fee 1)
+completed_at        : 2026-12-03T09:42:20.692916+00:00
+audit chain         : valid=True events=1000 persisted=7113
+
+VERIFIED receipt ID: bnty_0789
+
+$ python3 -m pytest tests/ -v
+plugins: anyio-4.16.0, platformdirs-4.14.8, asyncio-1.5.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 6 items
+
+tests/test_dail_verify.py::test_rfc8032_vector_1_empty_message PASSED    [ 16%]
+tests/test_dail_verify.py::test_rfc8032_vector_2_one_byte_message PASSED [ 33%]
+tests/test_dail_verify.py::test_live_receipt_verifies PASSED             [ 50%]
+tests/test_dail_verify.py::test_tampered_field_is_rejected PASSED        [ 66%]
+tests/test_dail_verify.py::test_canonical_payload_matches_server_format PASSED [ 83%]
+tests/test_dail_verify.py::test_live_api_end_to_end PASSED               [100%]
+
+============================== 6 passed in 5.94s ===============================
